@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardware Checker UI</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #1a1a1a; color: white; padding: 20px; }
+        .container { display: flex; flex-direction: column; gap: 15px; }
+        input { padding: 12px; border-radius: 8px; border: 1px solid #333; background: #2a2a2a; color: white; }
+        button { padding: 15px; background: #0088cc; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; }
+        h2 { text-align: center; color: #0088cc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Совместимость ПК</h2>
+        <label>Процессор:</label>
+        <input type="text" id="cpu" placeholder="Например: Core i5-14600K">
+        
+        <label>Материнская плата:</label>
+        <input type="text" id="mobo" placeholder="Например: MSI Z790-P">
+        
+        <button id="checkBtn">Проверить совместимость</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть на весь экран
+
+        document.getElementById('checkBtn').addEventListener('click', () => {
+            let cpu = document.getElementById('cpu').value;
+            let mobo = document.getElementById('mobo').value;
+
+            if (!cpu || !mobo) {
+                alert("Заполните оба поля!");
+                return;
+            }
+
+            // Отправляем данные обратно боту
+            let data = { cpu: cpu, mobo: mobo };
+            tg.sendData(JSON.stringify(data)); 
+            tg.close(); // Закрываем веб-апп
+        });
+    </script>
+</body>
+</html>
